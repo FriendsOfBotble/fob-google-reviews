@@ -2,7 +2,6 @@
 
 namespace FriendsOfBotble\GoogleReviews\Forms;
 
-use Botble\Base\Enums\BaseStatusEnum;
 use Botble\Base\Forms\FieldOptions\DatePickerFieldOption;
 use Botble\Base\Forms\FieldOptions\NumberFieldOption;
 use Botble\Base\Forms\FieldOptions\SelectFieldOption;
@@ -25,23 +24,35 @@ class GoogleReviewDataForm extends FormAbstract
         $this
             ->model(GoogleReviewData::class)
             ->setValidatorClass(GoogleReviewDataRequest::class)
-            ->add('author_name', TextField::class, TextFieldOption::make()
+            ->add(
+                'author_name',
+                TextField::class,
+                TextFieldOption::make()
                 ->label(trans('plugins/fob-google-reviews::google-reviews.form.author_name'))
                 ->required()
                 ->maxLength(255)
             )
-            ->add('author_url', TextField::class, TextFieldOption::make()
+            ->add(
+                'author_url',
+                TextField::class,
+                TextFieldOption::make()
                 ->label(trans('plugins/fob-google-reviews::google-reviews.form.author_url'))
                 ->placeholder('https://www.google.com/maps/contrib/...')
                 ->maxLength(255)
             )
-            ->add('profile_photo_url', TextField::class, TextFieldOption::make()
+            ->add(
+                'profile_photo_url',
+                TextField::class,
+                TextFieldOption::make()
                 ->label(trans('plugins/fob-google-reviews::google-reviews.form.profile_photo_url'))
                 ->placeholder('https://example.com/avatar.jpg')
                 ->helperText(trans('plugins/fob-google-reviews::google-reviews.form.profile_photo_url_help'))
                 ->maxLength(255)
             )
-            ->add('rating', SelectField::class, SelectFieldOption::make()
+            ->add(
+                'rating',
+                SelectField::class,
+                SelectFieldOption::make()
                 ->label(trans('plugins/fob-google-reviews::google-reviews.form.rating'))
                 ->required()
                 ->choices([
@@ -53,15 +64,24 @@ class GoogleReviewDataForm extends FormAbstract
                 ])
                 ->selected(5)
             )
-            ->add('text', TextareaField::class, TextareaFieldOption::make()
+            ->add(
+                'text',
+                TextareaField::class,
+                TextareaFieldOption::make()
                 ->label(trans('plugins/fob-google-reviews::google-reviews.form.review_text'))
                 ->rows(5)
             )
-            ->add('review_date', DatePickerField::class, DatePickerFieldOption::make()
+            ->add(
+                'review_date',
+                DatePickerField::class,
+                DatePickerFieldOption::make()
                 ->label(trans('plugins/fob-google-reviews::google-reviews.form.review_date'))
                 ->defaultValue(now())
             )
-            ->add('order', NumberField::class, NumberFieldOption::make()
+            ->add(
+                'order',
+                NumberField::class,
+                NumberFieldOption::make()
                 ->label(trans('plugins/fob-google-reviews::google-reviews.form.order'))
                 ->helperText(trans('plugins/fob-google-reviews::google-reviews.form.order_help'))
                 ->defaultValue(0)

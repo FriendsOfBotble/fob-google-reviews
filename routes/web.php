@@ -3,7 +3,7 @@
 use Botble\Base\Facades\AdminHelper;
 use Illuminate\Support\Facades\Route;
 
-Route::group(['namespace' => 'FriendsOfBotble\GoogleReviews\Http\Controllers'], function () {
+Route::group(['namespace' => 'FriendsOfBotble\GoogleReviews\Http\Controllers'], function (): void {
     AdminHelper::registerRoutes(function (): void {
         // Reviews CRUD routes
         Route::group(['prefix' => 'google-reviews', 'as' => 'google-reviews.'], function (): void {

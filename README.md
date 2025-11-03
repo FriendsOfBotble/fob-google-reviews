@@ -1,67 +1,39 @@
-# FOB Google Reviews Plugin
+# FOB Google Reviews
 
-A professional Google Reviews widget for Botble CMS that displays Google Business reviews with a beautiful carousel interface. Designed to match the professional design from eapps.com.
+A professional Google Reviews widget for Botble CMS that displays Google Business reviews with a beautiful carousel interface. Designed to match modern review widget designs with responsive layouts and extensive customization options.
 
-## Features
+## Requirements
 
-- ✨ **Beautiful Design**: Professional widget matching modern Google Reviews design
-- 🎠 **Responsive Carousel**: Auto-playing carousel with touch/swipe support
-- 📱 **Mobile Responsive**: Adapts from 1 to 4 columns based on screen size
-- ⚙️ **Highly Configurable**: Extensive settings for customization
-- 🔄 **Smart Caching**: Reduces API calls with configurable cache duration
-- 🎯 **Per-Product Settings**: Override place ID per product
-- 🌍 **Multi-language**: Supports 9 languages (en, ar, bn, es, fr, hi, id, tr, vi)
-- ♿ **Accessible**: ARIA labels and keyboard navigation support
-- 🎨 **Theme Independent**: Works with all Botble themes
+- Botble core 7.5.0 or higher.
+- PHP 8.2 or higher.
 
 ## Installation
 
-### 1. Copy Plugin Files
+### Install via Admin Panel
 
-Copy the `fob-google-reviews` folder to `platform/plugins/`
+Go to the **Admin Panel** and click on the **Plugins** tab. Click on the "Add new" button, find the **FOB Google Reviews** plugin and click on the "Install" button.
 
-### 2. Build Assets
+### Install manually
 
-The plugin uses webpack to compile SCSS and JavaScript files. Build the assets:
+1. Download the plugin from the [Botble Marketplace](https://marketplace.botble.com/products/friendsofbotble/fob-google-reviews).
+2. Extract the downloaded file and upload the extracted folder to the `platform/plugins` directory.
+3. Go to **Admin** > **Plugins** and click on the **Activate** button.
 
-```bash
-# Development build
-npm run dev
+## Features
 
-# Production build
-npm run prod
+- **Beautiful Design**: Professional widget matching modern Google Reviews design
+- **Responsive Carousel**: Auto-playing carousel with touch/swipe support
+- **Mobile Responsive**: Adapts from 1 to 4 columns based on screen size
+- **Highly Configurable**: Extensive settings for customization
+- **Smart Caching**: Reduces API calls with configurable cache duration
+- **Per-Product Settings**: Override place ID per product
+- **Multi-language**: Supports 42 languages
+- **Accessible**: ARIA labels and keyboard navigation support
+- **Theme Independent**: Works with all Botble themes
+- **Multiple Display Types**: Choose between Carousel, Grid, or List layouts
+- **Dual Source Mode**: Use Google API or manual database reviews
 
-# Or build specific plugin
-npm run dev -- --mix-config=platform/plugins/fob-google-reviews/webpack.mix.js
-```
-
-This will compile:
-- `resources/sass/google-reviews.scss` → `public/vendor/core/plugins/fob-google-reviews/css/google-reviews.css`
-- `resources/js/google-reviews.js` → `public/vendor/core/plugins/fob-google-reviews/js/google-reviews.js`
-
-In production, files are also copied to `platform/plugins/fob-google-reviews/public/` for fallback.
-
-### 3. Run Migrations
-
-```bash
-php artisan migrate
-```
-
-### 4. Seed Sample Reviews (Optional)
-
-If using manual mode, you can seed sample reviews:
-
-```bash
-php artisan db:seed --class="FriendsOfBotble\\GoogleReviews\\Database\\Seeders\\GoogleReviewsSeeder"
-```
-
-This will create 10 sample reviews in the database.
-
-### 5. Activate Plugin
-
-Go to **Admin Panel → Plugins** and activate "FOB Google Reviews"
-
-## Configuration
+## Usage
 
 ### Review Source Modes
 
@@ -73,14 +45,14 @@ The plugin supports two modes for displaying reviews:
 - Full control over review content
 - No API costs
 - No external dependencies
-- Easy to manage via seeder or admin panel
+- Easy to manage via admin panel or seeder
 
 **Use Case**: When you want complete control over reviews, don't have Google API access, or want to curate specific reviews.
 
 **Setup**:
-1. Go to Settings → Google Reviews
+1. Go to **Settings** > **Google Reviews**
 2. Select "Manual (Database)" as Review Source
-3. Run seeder or add reviews manually to `google_reviews_data` table
+3. Add reviews manually or run seeder
 
 #### 2. Google API Mode
 
@@ -93,11 +65,13 @@ The plugin supports two modes for displaying reviews:
 
 **Setup**:
 1. Get Google API Key (see below)
-2. Go to Settings → Google Reviews
+2. Go to **Settings** > **Google Reviews**
 3. Select "Google API" as Review Source
 4. Enter API Key and Place ID
 
-### 1. Get Google API Key (For API Mode)
+### Getting Started with Google API
+
+#### 1. Get Google API Key
 
 1. Go to [Google Cloud Console](https://console.cloud.google.com/)
 2. Create a new project or select existing one
@@ -105,7 +79,7 @@ The plugin supports two modes for displaying reviews:
 4. Create an API key from **Credentials** section
 5. (Optional) Restrict the API key to Places API only
 
-### 2. Get Place ID
+#### 2. Get Place ID
 
 **Method 1: Using Place ID Finder**
 1. Visit [Google Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id)
@@ -117,129 +91,67 @@ The plugin supports two modes for displaying reviews:
 2. Search for your business
 3. The Place ID is in the URL after `!1s` or use the Share button
 
-### 3. Plugin Settings
+### Configuration
 
-Go to **Admin Panel → Settings → Google Reviews**
+#### Configure Global Settings
 
-Configure the following:
+Navigate to **Settings** > **Google Reviews** to configure:
 
-#### API Settings
+**Review Source**
+- Choose between Manual (Database) or Google API mode
+
+**API Settings** (API Mode only)
 - **Google API Key**: Your Google Places API key
 - **Default Place ID**: Your Google Business place ID
 - **Business Name**: Override business name (optional)
 
-#### Display Settings
+**Display Settings**
 - **Display Type**: Choose Carousel, Grid, or List
 - **Maximum Reviews**: How many reviews to show (1-20)
 - **Minimum Rating**: Filter reviews by minimum stars (0-5)
 
-#### Visibility
-- **Show on Product Pages**: Display on product detail pages
-- **Show on Homepage**: Display on homepage
-- **Show "View All Reviews" Button**: Link to Google reviews page
-
-#### Carousel Settings
+**Carousel Settings** (Carousel Mode only)
 - **Enable Autoplay**: Auto-advance carousel
 - **Autoplay Speed**: Time between slides (1000-30000ms)
 
-#### Performance
+**Grid Settings** (Grid Mode only)
+- **Reviews Per Row**: Number of reviews per row (1-4)
+
+**Visibility**
+- **Show on Product Pages**: Display on product detail pages
+- **Show "View All Reviews" Button**: Link to Google reviews page
+
+**Performance**
 - **Auto Refresh Reviews**: Automatically refresh cached data
 - **Cache Duration**: How long to cache reviews (5-1440 minutes)
 
-## Managing Manual Reviews
+**Appearance**
+- **Widget Title**: Custom title for the widget
+- **Show Ratings Summary**: Display overall rating and count
+- **Show Author Avatar**: Display reviewer's profile picture
+- **Show Author Name**: Display reviewer's name
+- **Show Review Date**: Display when review was posted
+- **Show Star Ratings**: Display star ratings
+- **Review Text Length**: Maximum characters to display
+- **Show "Read More" Link**: Display link for truncated reviews
 
-### Database Table Structure
-
-Manual reviews are stored in the `google_reviews_data` table with these fields:
-
-- `author_name` - Reviewer's name (required)
-- `author_url` - Link to reviewer profile (optional)
-- `profile_photo_url` - Avatar URL (optional)
-- `rating` - Star rating (1-5)
-- `text` - Review content
-- `review_date` - When review was posted
-- `is_active` - Show/hide review
-- `order` - Display order (lower = first)
-
-### Adding Reviews Manually
-
-**Via Database:**
-
-```sql
-INSERT INTO google_reviews_data (author_name, rating, text, review_date, is_active, order, created_at, updated_at)
-VALUES ('John Doe', 5, 'Great product!', NOW(), 1, 1, NOW(), NOW());
-```
-
-**Via Seeder:**
-
-The seeder creates 10 sample reviews. You can modify `src/Database/Seeders/GoogleReviewsSeeder.php` to add your own reviews.
-
-**Via Laravel Tinker:**
-
-```bash
-php artisan tinker
-```
-
-```php
-FriendsOfBotble\GoogleReviews\Models\GoogleReviewData::create([
-    'author_name' => 'Jane Smith',
-    'rating' => 5,
-    'text' => 'Excellent service and quality!',
-    'review_date' => now()->subWeeks(2),
-    'is_active' => true,
-    'order' => 1
-]);
-```
-
-### Customizing Seeder Data
-
-Edit `src/Database/Seeders/GoogleReviewsSeeder.php`:
-
-```php
-$reviews = [
-    [
-        'author_name' => 'Your Customer Name',
-        'author_url' => 'https://example.com/profile',
-        'profile_photo_url' => null, // or image URL
-        'rating' => 5,
-        'text' => 'Your review text here...',
-        'review_date' => now()->subWeeks(1),
-        'is_active' => true,
-        'order' => 1,
-    ],
-    // Add more reviews...
-];
-```
-
-Then run:
-```bash
-php artisan db:seed --class="FriendsOfBotble\\GoogleReviews\\Database\\Seeders\\GoogleReviewsSeeder"
-```
-
-## Usage
-
-### Automatic Display
-
-The widget automatically displays on product detail pages (in the comment section area) if enabled in settings.
-
-### Per-Product Configuration
+#### Per-Product Configuration
 
 1. Edit any product
 2. Scroll to **Google Reviews** metabox
 3. Enable Google Reviews for this product
 4. (Optional) Add custom Place ID to show different location reviews
 
-### Shortcode Usage
+### Using Shortcodes
 
 You can place the Google Reviews widget anywhere on your site using the shortcode.
-
-#### Using the Shortcode
 
 **In Page Content (Visual Editor):**
 1. Edit any page
 2. Click the **Shortcode** button in the editor
 3. Select **Google Reviews** from the list
-4. Insert the shortcode
+4. (Optional) Add custom title
+5. Insert the shortcode
 
 **Manual Shortcode:**
 ```
@@ -256,13 +168,42 @@ You can place the Google Reviews widget anywhere on your site using the shortcod
 echo do_shortcode('[google-reviews][/google-reviews]');
 ```
 
-#### Shortcode Features
+### Managing Manual Reviews
 
-- Uses global plugin settings (source mode, display options)
-- Fully responsive carousel
-- Auto-play enabled by default
-- Works on any page or post
-- Inherits all styling from the main widget
+When using Manual mode, reviews are stored in the `google_reviews_data` table.
+
+#### Via Admin Panel
+
+1. Go to **Google Reviews** > **Reviews** in the admin menu
+2. Click "Create Review" to add new reviews
+3. Fill in review details (author name, rating, text, etc.)
+4. Set display order (lower numbers appear first)
+5. Save the review
+
+#### Via Seeder
+
+Run the seeder to create sample reviews:
+
+```bash
+php artisan db:seed --class="FriendsOfBotble\\GoogleReviews\\Database\\Seeders\\GoogleReviewsSeeder"
+```
+
+#### Via Laravel Tinker
+
+```bash
+php artisan tinker
+```
+
+```php
+FriendsOfBotble\GoogleReviews\Models\GoogleReviewData::create([
+    'author_name' => 'Jane Smith',
+    'rating' => 5,
+    'text' => 'Excellent service and quality!',
+    'review_date' => now()->subWeeks(2),
+    'is_active' => true,
+    'order' => 1
+]);
+```
 
 ## Widget Features
 
@@ -293,7 +234,35 @@ echo do_shortcode('[google-reviews][/google-reviews]');
 - **Desktop (1024px - 1279px)**: 3 cards
 - **Large Desktop (≥ 1280px)**: 4 cards
 
+## Screenshots
+
+### Google Reviews Widget
+![Google Reviews Widget](./art/screenshot.png)
+*Professional Google Reviews carousel widget displaying customer reviews with ratings, avatars, and responsive design*
+
+### Plugin Settings Page
+![Google Reviews Settings](./art/settings.png)
+*Comprehensive settings page with collapsible sections for Review Source, Display Type, and extensive customization options*
+
 ## Development
+
+### Building Assets
+
+The plugin uses webpack to compile SCSS and JavaScript files.
+
+```bash
+# Development build
+npm run dev
+
+# Production build
+npm run prod
+
+# Watch for changes
+npm run watch
+
+# Build specific plugin
+npm run dev -- --mix-config=platform/plugins/fob-google-reviews/webpack.mix.js
+```
 
 ### Asset Structure
 
@@ -312,106 +281,19 @@ platform/plugins/fob-google-reviews/
         └── google-reviews.js
 ```
 
-### Building Assets
+## API Limits
 
-During development:
+Google Places API has usage limits:
 
-```bash
-# Watch for changes
-npm run watch
+- **Free Tier**:
+  - $200 monthly credit (~40,000 requests)
+  - Basic Data: $17 per 1,000 requests
+  - Contact Data: $3 per 1,000 requests
 
-# Build once
-npm run dev
-```
-
-For production deployment:
-
-```bash
-# Build and minify
-npm run prod
-```
-
-The production build will automatically copy compiled files to the `public/` folder within the plugin for fallback.
-
-### Modifying Styles
-
-1. Edit `resources/sass/google-reviews.scss`
-2. Run `npm run dev` or `npm run watch`
-3. Compiled CSS will be in `public/vendor/core/plugins/fob-google-reviews/css/`
-
-### Modifying JavaScript
-
-1. Edit `resources/js/google-reviews.js`
-2. Run `npm run dev` or `npm run watch`
-3. Compiled JS will be in `public/vendor/core/plugins/fob-google-reviews/js/`
-
-## Styling
-
-The widget is completely self-contained with its own CSS. It won't conflict with theme styles.
-
-### CSS Classes
-
-All classes are prefixed with `fob-gr-` to avoid conflicts:
-
-- `.fob-google-reviews-widget` - Main container
-- `.fob-gr-header` - Header section
-- `.fob-gr-review-card` - Individual review card
-- `.fob-gr-nav-button` - Navigation buttons
-- `.fob-gr-dot` - Carousel indicators
-
-### SCSS Variables
-
-The SCSS file uses variables for easy customization:
-
-```scss
-$gr-primary-color: #1a73e8;     // Blue color
-$gr-star-color: #fbbc04;         // Yellow/gold stars
-$gr-text-primary: #202124;       // Dark text
-$gr-text-secondary: #5f6368;     // Gray text
-$gr-border-color: #e8eaed;       // Light gray borders
-```
-
-### Customization
-
-To customize appearance, edit `resources/sass/google-reviews.scss` and rebuild:
-
-```scss
-// Change primary color
-$gr-primary-color: #ff6b6b;
-
-// Change star color
-$gr-star-color: #ffa500;
-
-// Override specific elements
-.fob-gr-review-card {
-    background: #f9f9f9;
-    border-radius: 12px;
-}
-```
-
-Then run:
-```bash
-npm run dev
-```
-
-## JavaScript API
-
-### Initialize Widget Manually
-
-```javascript
-const widget = document.querySelector('.fob-google-reviews-widget');
-const instance = new GoogleReviewsWidget(widget);
-```
-
-### Methods
-
-```javascript
-instance.next();           // Go to next slide
-instance.prev();           // Go to previous slide
-instance.goToSlide(2);     // Go to specific slide
-instance.startAutoPlay();  // Start auto-play
-instance.stopAutoPlay();   // Stop auto-play
-```
+**Optimization Tips:**
+- Increase cache duration (default: 60 minutes)
+- Set appropriate max reviews limit
+- Use per-product place IDs only when needed
 
 ## Troubleshooting
 
@@ -442,38 +324,6 @@ php artisan cache:clear
 2. Browser console for errors
 3. Clear browser cache
 
-## API Limits
-
-Google Places API has usage limits:
-
-- **Free Tier**:
-  - $200 monthly credit (~40,000 requests)
-  - Basic Data: $17 per 1,000 requests
-  - Contact Data: $3 per 1,000 requests
-
-**Optimization Tips:**
-- Increase cache duration (default: 60 minutes)
-- Set appropriate max reviews limit
-- Use per-product place IDs only when needed
-
-## Performance
-
-### Caching Strategy
-
-The plugin implements intelligent caching:
-
-1. Reviews cached for configured duration
-2. Separate cache per place ID
-3. Cache automatically refreshed based on settings
-4. Manual cache clear available
-
-### Best Practices
-
-- Set cache duration to at least 60 minutes
-- Limit max reviews to 5-10 for best performance
-- Enable autoplay for better engagement
-- Use minimum rating filter to show best reviews
-
 ## Security
 
 - API keys stored securely in database
@@ -488,32 +338,23 @@ The plugin implements intelligent caching:
 - Safari (latest)
 - Mobile browsers (iOS Safari, Chrome)
 
+## Contributing
+
+Please see [CONTRIBUTING](CONTRIBUTING.md) for details.
+
+## Bug Reports
+
+If you discover a bug in this plugin, please [create an issue](https://github.com/FriendsOfBotble/fob-google-reviews/issues).
+
+## Security
+
+If you discover any security related issues, please email friendsofbotble@gmail.com instead of using the issue tracker.
+
 ## Credits
 
-- **Author**: Friends Of Botble
-- **Based On**: eapps.com Google Reviews widget design
-- **License**: MIT
-- **Version**: 1.0.0
-
-## Support
-
-For issues, questions, or feature requests:
-
-1. Check documentation first
-2. Search existing issues
-3. Create new issue with details
-
-## Changelog
-
-### Version 1.0.0 (2024-03-XX)
-- Initial release
-- Professional carousel widget
-- Full Google Places API integration
-- Per-product configuration
-- Multi-language support
-- Responsive design
-- Accessibility features
+- [Friends Of Botble](https://github.com/FriendsOfBotble)
+- [All Contributors](../../contributors)
 
 ## License
 
-MIT License - Feel free to use in your projects.
+The MIT License (MIT). Please see [License File](LICENSE) for more information.

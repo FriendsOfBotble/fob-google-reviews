@@ -36,7 +36,7 @@ class HookServiceProvider extends ServiceProvider
         }, 160, 2);
 
         // Add Google Reviews widget to product edit page
-        add_action(BASE_ACTION_META_BOXES, function ($context, $object) {
+        add_action(BASE_ACTION_META_BOXES, function ($context, $object): void {
             if (get_class($object) === Product::class && $context === 'advanced') {
                 MetaBox::addMetaBox(
                     'google_reviews_box',
@@ -53,13 +53,13 @@ class HookServiceProvider extends ServiceProvider
         }, 40, 2);
 
         // Save Google Reviews settings for product
-        add_action(BASE_ACTION_AFTER_CREATE_CONTENT, function ($type, $request, $object) {
+        add_action(BASE_ACTION_AFTER_CREATE_CONTENT, function ($type, $request, $object): void {
             if (get_class($object) === Product::class) {
                 $this->saveGoogleReview($object, $request);
             }
         }, 40, 3);
 
-        add_action(BASE_ACTION_AFTER_UPDATE_CONTENT, function ($type, $request, $object) {
+        add_action(BASE_ACTION_AFTER_UPDATE_CONTENT, function ($type, $request, $object): void {
             if (get_class($object) === Product::class) {
                 $this->saveGoogleReview($object, $request);
             }
@@ -86,9 +86,9 @@ class HookServiceProvider extends ServiceProvider
         return view('plugins/fob-google-reviews::shortcode', compact('data', 'shortcode'))->render();
     }
 
-    public function googleReviewsShortcodeAdminConfig(): string
+    public function googleReviewsShortcodeAdminConfig(array $attributes = []): string
     {
-        return view('plugins/fob-google-reviews::shortcode-admin-config')->render();
+        return view('plugins/fob-google-reviews::shortcode-admin-config', compact('attributes'))->render();
     }
 
     protected function saveGoogleReview($product, $request): void

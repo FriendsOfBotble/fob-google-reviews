@@ -69,13 +69,50 @@ class GoogleReviewsSettingForm extends SettingForm
                 SelectField::class,
                 SelectFieldOption::make()
                     ->label(trans('plugins/fob-google-reviews::google-reviews.settings.display_type'))
+                    ->helperText(trans('plugins/fob-google-reviews::google-reviews.settings.display_type_help'))
                     ->choices([
                         'carousel' => trans('plugins/fob-google-reviews::google-reviews.settings.display_types.carousel'),
                         'grid' => trans('plugins/fob-google-reviews::google-reviews.settings.display_types.grid'),
                         'list' => trans('plugins/fob-google-reviews::google-reviews.settings.display_types.list'),
                     ])
-                    ->selected(setting('google_reviews_display_type', 'carousel'))
+                    ->selected($displayType = setting('google_reviews_display_type', 'carousel'))
             )
+            ->addOpenCollapsible('google_reviews_display_type', 'carousel', $displayType)
+            ->add(
+                'google_reviews_autoplay',
+                OnOffCheckboxField::class,
+                OnOffFieldOption::make()
+                    ->label(trans('plugins/fob-google-reviews::google-reviews.settings.autoplay'))
+                    ->helperText(trans('plugins/fob-google-reviews::google-reviews.settings.autoplay_help'))
+                    ->value(setting('google_reviews_autoplay', true))
+            )
+            ->add(
+                'google_reviews_autoplay_speed',
+                NumberField::class,
+                NumberFieldOption::make()
+                    ->label(trans('plugins/fob-google-reviews::google-reviews.settings.autoplay_speed'))
+                    ->helperText(trans('plugins/fob-google-reviews::google-reviews.settings.autoplay_speed_help'))
+                    ->value(setting('google_reviews_autoplay_speed', 5000))
+                    ->min(1000)
+                    ->max(30000)
+            )
+            ->addCloseCollapsible('google_reviews_display_type', 'carousel')
+            ->addOpenCollapsible('google_reviews_display_type', 'grid', $displayType)
+            ->add(
+                'google_reviews_reviews_per_row',
+                SelectField::class,
+                SelectFieldOption::make()
+                    ->label(trans('plugins/fob-google-reviews::google-reviews.settings.reviews_per_row'))
+                    ->helperText(trans('plugins/fob-google-reviews::google-reviews.settings.reviews_per_row_help'))
+                    ->choices([
+                        '1' => '1',
+                        '2' => '2',
+                        '3' => '3',
+                        '4' => '4',
+                    ])
+                    ->selected(setting('google_reviews_reviews_per_row', '3'))
+            )
+            ->addCloseCollapsible('google_reviews_display_type', 'grid')
             ->add(
                 'google_reviews_max_reviews',
                 NumberField::class,
@@ -107,6 +144,7 @@ class GoogleReviewsSettingForm extends SettingForm
                 OnOffCheckboxField::class,
                 OnOffFieldOption::make()
                     ->label(trans('plugins/fob-google-reviews::google-reviews.settings.show_on_product_page'))
+                    ->helperText(trans('plugins/fob-google-reviews::google-reviews.settings.show_on_product_page_help'))
                     ->value(setting('google_reviews_show_on_product_page', true))
             )
             ->add(
@@ -114,6 +152,7 @@ class GoogleReviewsSettingForm extends SettingForm
                 OnOffCheckboxField::class,
                 OnOffFieldOption::make()
                     ->label(trans('plugins/fob-google-reviews::google-reviews.settings.auto_refresh'))
+                    ->helperText(trans('plugins/fob-google-reviews::google-reviews.settings.auto_refresh_help'))
                     ->value(setting('google_reviews_auto_refresh', true))
             )
             ->add(
@@ -132,31 +171,16 @@ class GoogleReviewsSettingForm extends SettingForm
                 TextFieldOption::make()
                     ->label(trans('plugins/fob-google-reviews::google-reviews.settings.business_name'))
                     ->helperText(trans('plugins/fob-google-reviews::google-reviews.settings.business_name_help'))
+                    ->placeholder(trans('plugins/fob-google-reviews::google-reviews.settings.business_name_placeholder'))
                     ->value(setting('google_reviews_business_name', ''))
                     ->maxLength(255)
-            )
-            ->add(
-                'google_reviews_autoplay',
-                OnOffCheckboxField::class,
-                OnOffFieldOption::make()
-                    ->label(trans('plugins/fob-google-reviews::google-reviews.settings.autoplay'))
-                    ->value(setting('google_reviews_autoplay', true))
-            )
-            ->add(
-                'google_reviews_autoplay_speed',
-                NumberField::class,
-                NumberFieldOption::make()
-                    ->label(trans('plugins/fob-google-reviews::google-reviews.settings.autoplay_speed'))
-                    ->helperText(trans('plugins/fob-google-reviews::google-reviews.settings.autoplay_speed_help'))
-                    ->value(setting('google_reviews_autoplay_speed', 5000))
-                    ->min(1000)
-                    ->max(30000)
             )
             ->add(
                 'google_reviews_show_view_all_button',
                 OnOffCheckboxField::class,
                 OnOffFieldOption::make()
                     ->label(trans('plugins/fob-google-reviews::google-reviews.settings.show_view_all_button'))
+                    ->helperText(trans('plugins/fob-google-reviews::google-reviews.settings.show_view_all_button_help'))
                     ->value(setting('google_reviews_show_view_all_button', true))
             )
             ->add(
@@ -182,6 +206,7 @@ class GoogleReviewsSettingForm extends SettingForm
                 OnOffCheckboxField::class,
                 OnOffFieldOption::make()
                     ->label(trans('plugins/fob-google-reviews::google-reviews.settings.show_author_avatar'))
+                    ->helperText(trans('plugins/fob-google-reviews::google-reviews.settings.show_author_avatar_help'))
                     ->value(setting('google_reviews_show_author_avatar', true))
             )
             ->add(
@@ -189,6 +214,7 @@ class GoogleReviewsSettingForm extends SettingForm
                 OnOffCheckboxField::class,
                 OnOffFieldOption::make()
                     ->label(trans('plugins/fob-google-reviews::google-reviews.settings.show_author_name'))
+                    ->helperText(trans('plugins/fob-google-reviews::google-reviews.settings.show_author_name_help'))
                     ->value(setting('google_reviews_show_author_name', true))
             )
             ->add(
@@ -196,6 +222,7 @@ class GoogleReviewsSettingForm extends SettingForm
                 OnOffCheckboxField::class,
                 OnOffFieldOption::make()
                     ->label(trans('plugins/fob-google-reviews::google-reviews.settings.show_date'))
+                    ->helperText(trans('plugins/fob-google-reviews::google-reviews.settings.show_date_help'))
                     ->value(setting('google_reviews_show_date', true))
             )
             ->add(
@@ -203,21 +230,8 @@ class GoogleReviewsSettingForm extends SettingForm
                 OnOffCheckboxField::class,
                 OnOffFieldOption::make()
                     ->label(trans('plugins/fob-google-reviews::google-reviews.settings.show_stars'))
+                    ->helperText(trans('plugins/fob-google-reviews::google-reviews.settings.show_stars_help'))
                     ->value(setting('google_reviews_show_stars', true))
-            )
-            ->add(
-                'google_reviews_reviews_per_row',
-                SelectField::class,
-                SelectFieldOption::make()
-                    ->label(trans('plugins/fob-google-reviews::google-reviews.settings.reviews_per_row'))
-                    ->helperText(trans('plugins/fob-google-reviews::google-reviews.settings.reviews_per_row_help'))
-                    ->choices([
-                        '1' => '1',
-                        '2' => '2',
-                        '3' => '3',
-                        '4' => '4',
-                    ])
-                    ->selected(setting('google_reviews_reviews_per_row', '3'))
             )
             ->add(
                 'google_reviews_text_length',

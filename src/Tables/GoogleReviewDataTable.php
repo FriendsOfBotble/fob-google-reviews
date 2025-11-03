@@ -69,7 +69,7 @@ class GoogleReviewDataTable extends TableAbstract
                         'created_at',
                     ])
                     ->orderBy('order')
-                    ->orderByDesc('review_date');
+                    ->latest('review_date');
             });
     }
 }

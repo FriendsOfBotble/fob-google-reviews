@@ -66,7 +66,7 @@ class GoogleReviewsServiceProvider extends ServiceProvider
                 );
         });
 
-        $this->app->booted(function () {
+        $this->app->booted(function (): void {
             $this->app['events']->listen(RenderingWidgetSettings::class, function (): void {
                 register_widget(GoogleReviewsWidget::class);
             });

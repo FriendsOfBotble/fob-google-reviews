@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class () extends Migration {
     public function up(): void
     {
-        Schema::create('google_reviews_data', function (Blueprint $table) {
+        Schema::create('google_reviews_data', function (Blueprint $table): void {
             $table->id();
             $table->string('author_name');
             $table->string('author_url')->nullable();
