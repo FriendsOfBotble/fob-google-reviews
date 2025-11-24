@@ -3,12 +3,14 @@
 namespace FriendsOfBotble\GoogleReviews\Forms;
 
 use Botble\Base\Forms\FieldOptions\DatePickerFieldOption;
+use Botble\Base\Forms\FieldOptions\MediaImageFieldOption;
 use Botble\Base\Forms\FieldOptions\NumberFieldOption;
 use Botble\Base\Forms\FieldOptions\SelectFieldOption;
 use Botble\Base\Forms\FieldOptions\StatusFieldOption;
 use Botble\Base\Forms\FieldOptions\TextareaFieldOption;
 use Botble\Base\Forms\FieldOptions\TextFieldOption;
 use Botble\Base\Forms\Fields\DatePickerField;
+use Botble\Base\Forms\Fields\MediaImageField;
 use Botble\Base\Forms\Fields\NumberField;
 use Botble\Base\Forms\Fields\SelectField;
 use Botble\Base\Forms\Fields\TextareaField;
@@ -42,12 +44,10 @@ class GoogleReviewDataForm extends FormAbstract
             )
             ->add(
                 'profile_photo_url',
-                TextField::class,
-                TextFieldOption::make()
+                MediaImageField::class,
+                MediaImageFieldOption::make()
                 ->label(trans('plugins/fob-google-reviews::google-reviews.form.profile_photo_url'))
-                ->placeholder('https://example.com/avatar.jpg')
                 ->helperText(trans('plugins/fob-google-reviews::google-reviews.form.profile_photo_url_help'))
-                ->maxLength(255)
             )
             ->add(
                 'rating',

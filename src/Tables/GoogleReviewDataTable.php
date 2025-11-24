@@ -15,6 +15,7 @@ use Botble\Table\Columns\DateColumn;
 use Botble\Table\Columns\IdColumn;
 use Botble\Table\Columns\NameColumn;
 use Botble\Table\Columns\StatusColumn;
+use Botble\Table\HeaderActions\CreateHeaderAction;
 use FriendsOfBotble\GoogleReviews\Models\GoogleReviewData;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -24,6 +25,7 @@ class GoogleReviewDataTable extends TableAbstract
     {
         $this
             ->model(GoogleReviewData::class)
+            ->addHeaderAction(CreateHeaderAction::make()->route('google-reviews.create'))
             ->addActions([
                 EditAction::make()->route('google-reviews.edit'),
                 DeleteAction::make()->route('google-reviews.destroy'),
