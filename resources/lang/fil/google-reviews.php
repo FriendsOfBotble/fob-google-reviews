@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Maximum na bilang ng mga pagsusuri upang ipakita',
         'min_rating' => 'Minimum na Rating',
         'min_rating_help' => 'Ipakita lamang ang mga pagsusuri na may ganitong rating o mas mataas',
+        'show_on_room_page' => 'Ipakita sa Mga Pahina ng Kuwarto',
+        'show_on_room_page_help' => 'Ipakita ang mga review sa seksyon ng komento ng mga pahina ng detalye ng kuwarto',
         'show_on_product_page' => 'Ipakita sa Mga Pahina ng Produkto',
         'show_on_product_page_help' => 'Ipakita ang mga review sa seksyon ng komento ng mga pahina ng detalye ng produkto',
         'show_on_homepage' => 'Ipakita sa Homepage (Deprecated)',

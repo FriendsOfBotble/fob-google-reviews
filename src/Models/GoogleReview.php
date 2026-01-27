@@ -3,15 +3,15 @@
 namespace FriendsOfBotble\GoogleReviews\Models;
 
 use Botble\Base\Models\BaseModel;
-use Botble\Ecommerce\Models\Product;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class GoogleReview extends BaseModel
 {
     protected $table = 'google_reviews';
 
     protected $fillable = [
-        'product_id',
+        'reviewable_id',
+        'reviewable_type',
         'is_enabled',
         'custom_place_id',
     ];
@@ -20,8 +20,8 @@ class GoogleReview extends BaseModel
         'is_enabled' => 'boolean',
     ];
 
-    public function product(): BelongsTo
+    public function reviewable(): MorphTo
     {
-        return $this->belongsTo(Product::class);
+        return $this->morphTo();
     }
 }

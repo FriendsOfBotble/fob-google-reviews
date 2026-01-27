@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Gösterilecek maksimum yorum sayısı',
         'min_rating' => 'Minimum Derecelendirme',
         'min_rating_help' => 'Sadece bu derecelendirme veya daha yüksek olanları göster',
+        'show_on_room_page' => 'Oda Sayfalarında Göster',
+        'show_on_room_page_help' => 'Oda detay sayfalarının yorum bölümünde yorumları göster',
         'show_on_product_page' => 'Ürün Sayfalarında Göster',
         'show_on_product_page_help' => 'Ürün detay sayfalarının yorum bölümünde incelemeleri görüntüleyin',
         'show_on_homepage' => 'Ana Sayfada Göster (Kaldırıldı)',

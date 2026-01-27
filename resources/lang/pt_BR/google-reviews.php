@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Número máximo de avaliações a exibir',
         'min_rating' => 'Avaliação Mínima',
         'min_rating_help' => 'Exibir apenas avaliações com esta avaliação ou superior',
+        'show_on_room_page' => 'Mostrar nas páginas de quartos',
+        'show_on_room_page_help' => 'Exibir avaliações na seção de comentários das páginas de detalhes dos quartos',
         'show_on_product_page' => 'Exibir em Páginas de Produtos',
         'show_on_product_page_help' => 'Exibir avaliações na seção de comentários das páginas de detalhes do produto',
         'show_on_homepage' => 'Exibir na Página Inicial (Obsoleto)',

@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Maximálny počet recenzií na zobrazenie',
         'min_rating' => 'Minimálne hodnotenie',
         'min_rating_help' => 'Zobrazujte iba recenzie s týmto hodnotením alebo vyšším',
+        'show_on_room_page' => 'Zobraziť na stránkach izieb',
+        'show_on_room_page_help' => 'Zobraziť recenzie v sekcii komentárov na stránkach s podrobnosťami o izbách',
         'show_on_product_page' => 'Zobraziť na stránkach produktov',
         'show_on_product_page_help' => 'Zobraziť recenzie v sekcii komentárov na stránkach s podrobnosťami o produkte',
         'show_on_homepage' => 'Zobraziť na domovskej stránke (Zastarané)',

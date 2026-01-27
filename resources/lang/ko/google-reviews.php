@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => '표시할 최대 리뷰 수',
         'min_rating' => '최소 평점',
         'min_rating_help' => '이 평점 이상의 리뷰만 표시합니다',
+        'show_on_room_page' => '객실 페이지에 표시',
+        'show_on_room_page_help' => '객실 상세 페이지의 댓글 섹션에 리뷰 표시',
         'show_on_product_page' => '상품 페이지에 표시',
         'show_on_product_page_help' => '제품 상세 페이지의 댓글 섹션에 리뷰 표시',
         'show_on_homepage' => '홈페이지에 표시(사용 중지됨)',

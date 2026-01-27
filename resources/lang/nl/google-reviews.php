@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Maximum aantal reviews om weer te geven',
         'min_rating' => 'Minimale Beoordeling',
         'min_rating_help' => 'Toon alleen reviews met deze beoordeling of hoger',
+        'show_on_room_page' => 'Tonen op kamerpagina\'s',
+        'show_on_room_page_help' => 'Toon beoordelingen in de opmerkingensectie van de kamerdetailpagina\'s',
         'show_on_product_page' => 'Op productpagina\'s weergeven',
         'show_on_product_page_help' => 'Toon beoordelingen in het commentaargedeelte van productdetailpagina\'s',
         'show_on_homepage' => 'Op startpagina weergeven (Afgeschaft)',

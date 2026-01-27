@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => '表示するレビューの最大数',
         'min_rating' => '最小評価',
         'min_rating_help' => 'この評価以上のレビューのみを表示します',
+        'show_on_room_page' => '客室ページに表示',
+        'show_on_room_page_help' => '客室詳細ページのコメントセクションにレビューを表示',
         'show_on_product_page' => '商品ページに表示',
         'show_on_product_page_help' => '製品詳細ページのコメントセクションにレビューを表示',
         'show_on_homepage' => 'ホームページに表示（非推奨）',

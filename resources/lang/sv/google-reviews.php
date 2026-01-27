@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Maximalt antal recensioner att visa',
         'min_rating' => 'Minsta betyg',
         'min_rating_help' => 'Visa endast recensioner med detta betyg eller högre',
+        'show_on_room_page' => 'Visa på rumssidor',
+        'show_on_room_page_help' => 'Visa recensioner i kommentarsektionen på rumsdetaljsidor',
         'show_on_product_page' => 'Visa på produktsidor',
         'show_on_product_page_help' => 'Visa recensioner i kommentarsdelen på produktdetaljsidor',
         'show_on_homepage' => 'Visa på startsida (Föråldrad)',

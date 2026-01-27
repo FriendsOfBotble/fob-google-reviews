@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => '要顯示的最大評論數',
         'min_rating' => '最低評分',
         'min_rating_help' => '只顯示此評分或更高的評論',
+        'show_on_room_page' => '在房間頁面顯示',
+        'show_on_room_page_help' => '在房間詳情頁面的評論區顯示評論',
         'show_on_product_page' => '在產品頁面上顯示',
         'show_on_product_page_help' => '在產品詳情頁的評論區顯示評論',
         'show_on_homepage' => '在首頁上顯示（已棄用）',

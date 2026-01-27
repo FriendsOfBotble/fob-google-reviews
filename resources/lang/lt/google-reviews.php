@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Didžiausias rodytinų apžvalgų skaičius',
         'min_rating' => 'Minimalus vertinimas',
         'min_rating_help' => 'Rodyti tik apžvalgas su šiuo vertinimu arba aukštesniu',
+        'show_on_room_page' => 'Rodyti kambarių puslapiuose',
+        'show_on_room_page_help' => 'Rodyti atsiliepimus kambarių informacijos puslapių komentarų skiltyje',
         'show_on_product_page' => 'Rodyti produkto puslapiuose',
         'show_on_product_page_help' => 'Rodyti atsiliepimus produkto išsamios informacijos puslapių komentarų skyriuje',
         'show_on_homepage' => 'Rodyti pradžioje (pasenęs)',

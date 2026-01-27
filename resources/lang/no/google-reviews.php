@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Maksimalt antall anmeldelser å vise',
         'min_rating' => 'Minste vurdering',
         'min_rating_help' => 'Vis bare anmeldelser med denne vurderingen eller høyere',
+        'show_on_room_page' => 'Vis på romsider',
+        'show_on_room_page_help' => 'Vis anmeldelser i kommentarseksjonen på romdetaljsider',
         'show_on_product_page' => 'Vis på produktsider',
         'show_on_product_page_help' => 'Vis anmeldelser i kommentarseksjonen på produktdetaljsider',
         'show_on_homepage' => 'Vis på startsiden (Foreldet)',

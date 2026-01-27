@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Kuvatavate arvustuste maksimaalne arv',
         'min_rating' => 'Minimaalne hinnang',
         'min_rating_help' => 'Kuva ainult selle hinnangu või kõrgema arvustused',
+        'show_on_room_page' => 'Näita tubade lehtedel',
+        'show_on_room_page_help' => 'Kuva arvustused toa üksikasjade lehtede kommentaaride sektsioonis',
         'show_on_product_page' => 'Kuva toote lehtedel',
         'show_on_product_page_help' => 'Kuva arvustused toote üksikasjade lehtede kommentaaride jaotises',
         'show_on_homepage' => 'Kuva avalehel (aegunud)',

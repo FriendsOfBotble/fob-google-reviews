@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Maksymalna liczba recenzji do wyświetlenia',
         'min_rating' => 'Minimalna ocena',
         'min_rating_help' => 'Wyświetlaj tylko recenzje z taką oceną lub wyższą',
+        'show_on_room_page' => 'Pokaż na stronach pokoi',
+        'show_on_room_page_help' => 'Wyświetl opinie w sekcji komentarzy na stronach szczegółów pokoi',
         'show_on_product_page' => 'Pokazuj na stronach produktów',
         'show_on_product_page_help' => 'Wyświetlaj opinie w sekcji komentarzy stron szczegółów produktu',
         'show_on_homepage' => 'Pokazuj na stronie głównej (Wycofane)',

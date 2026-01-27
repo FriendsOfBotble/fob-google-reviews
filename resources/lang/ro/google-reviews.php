@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Numărul maxim de recenzii de afișat',
         'min_rating' => 'Evaluare Minimă',
         'min_rating_help' => 'Afișați doar recenziile cu această evaluare sau mai sus',
+        'show_on_room_page' => 'Afișare pe paginile camerelor',
+        'show_on_room_page_help' => 'Afișează recenzii în secțiunea de comentarii a paginilor de detalii ale camerelor',
         'show_on_product_page' => 'Afișare pe Paginile Produselor',
         'show_on_product_page_help' => 'Afișați recenzii în secțiunea de comentarii a paginilor de detalii ale produsului',
         'show_on_homepage' => 'Afișare pe Pagina de Acasă (Învechit)',

@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Nombre maximum d\'avis à afficher',
         'min_rating' => 'Note Minimale',
         'min_rating_help' => 'Afficher uniquement les avis avec cette note ou supérieure',
+        'show_on_room_page' => 'Afficher sur les pages de chambres',
+        'show_on_room_page_help' => 'Afficher les avis dans la section commentaires des pages de détail des chambres',
         'show_on_product_page' => 'Afficher sur les Pages Produits',
         'show_on_product_page_help' => 'Afficher les avis dans la section des commentaires des pages de détails du produit',
         'show_on_homepage' => 'Afficher sur la Page d\'Accueil (Obsolète)',

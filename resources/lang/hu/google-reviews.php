@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Megjelenítendő értékelések maximális száma',
         'min_rating' => 'Minimális értékelés',
         'min_rating_help' => 'Csak az erre az értékelésre vagy magasabbra mutató véleményeket jelenítse meg',
+        'show_on_room_page' => 'Megjelenítés a szoba oldalakon',
+        'show_on_room_page_help' => 'Vélemények megjelenítése a szoba részletes oldalakon a megjegyzések részben',
         'show_on_product_page' => 'Megjelenítés termékoldalakon',
         'show_on_product_page_help' => 'Értékelések megjelenítése a termék részletező oldalak megjegyzés szekciójában',
         'show_on_homepage' => 'Megjelenítés a kezdőoldalon (elavult)',

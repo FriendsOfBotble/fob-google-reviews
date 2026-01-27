@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Näytettävien arvostelun enimmäismäärä',
         'min_rating' => 'Vähimmäisarviointi',
         'min_rating_help' => 'Näytä vain arvostelut, joiden arviointi on tämä tai suurempi',
+        'show_on_room_page' => 'Näytä huonesivuilla',
+        'show_on_room_page_help' => 'Näytä arvostelut huoneen tietosivun kommenttiosiossa',
         'show_on_product_page' => 'Näytä tuotesivuilla',
         'show_on_product_page_help' => 'Näytä arvostelut tuotteen tietosivujen kommenttiosiossa',
         'show_on_homepage' => 'Näytä etusivulla (vanha)',

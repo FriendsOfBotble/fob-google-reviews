@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Maximale Anzahl der anzuzeigenden Bewertungen',
         'min_rating' => 'Mindestbewertung',
         'min_rating_help' => 'Zeigen Sie nur Bewertungen mit dieser Bewertung oder höher an',
+        'show_on_room_page' => 'Auf Zimmerseiten anzeigen',
+        'show_on_room_page_help' => 'Bewertungen im Kommentarbereich der Zimmerdetailseiten anzeigen',
         'show_on_product_page' => 'Auf Produktseiten anzeigen',
         'show_on_product_page_help' => 'Bewertungen im Kommentarbereich von Produktdetailseiten anzeigen',
         'show_on_homepage' => 'Auf der Startseite anzeigen (Veraltet)',

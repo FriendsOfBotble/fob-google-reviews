@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Jumlah maksimal ulasan yang akan ditampilkan',
         'min_rating' => 'Rating Minimum',
         'min_rating_help' => 'Hanya tampilkan ulasan dengan rating ini atau lebih tinggi',
+        'show_on_room_page' => 'Tampilkan di Halaman Kamar',
+        'show_on_room_page_help' => 'Menampilkan ulasan di bagian komentar halaman detail kamar',
         'show_on_product_page' => 'Tampilkan di Halaman Produk',
         'show_on_product_page_help' => 'Tampilkan ulasan di bagian komentar halaman detail produk',
         'show_on_homepage' => 'Tampilkan di Beranda (Usang)',

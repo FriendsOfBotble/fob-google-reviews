@@ -139,13 +139,27 @@ class GoogleReviewsSettingForm extends SettingForm
                     ])
                     ->selected(setting('google_reviews_min_rating', '0'))
             )
-            ->add(
-                'google_reviews_show_on_product_page',
-                OnOffCheckboxField::class,
-                OnOffFieldOption::make()
-                    ->label(trans('plugins/fob-google-reviews::google-reviews.settings.show_on_product_page'))
-                    ->helperText(trans('plugins/fob-google-reviews::google-reviews.settings.show_on_product_page_help'))
-                    ->value(setting('google_reviews_show_on_product_page', true))
+            ->when(
+                class_exists('Botble\\Hotel\\Models\\Room'),
+                fn ($form) => $form->add(
+                    'google_reviews_show_on_room_page',
+                    OnOffCheckboxField::class,
+                    OnOffFieldOption::make()
+                        ->label(trans('plugins/fob-google-reviews::google-reviews.settings.show_on_room_page'))
+                        ->helperText(trans('plugins/fob-google-reviews::google-reviews.settings.show_on_room_page_help'))
+                        ->value(setting('google_reviews_show_on_room_page', true))
+                )
+            )
+            ->when(
+                class_exists('Botble\\Ecommerce\\Models\\Product'),
+                fn ($form) => $form->add(
+                    'google_reviews_show_on_product_page',
+                    OnOffCheckboxField::class,
+                    OnOffFieldOption::make()
+                        ->label(trans('plugins/fob-google-reviews::google-reviews.settings.show_on_product_page'))
+                        ->helperText(trans('plugins/fob-google-reviews::google-reviews.settings.show_on_product_page_help'))
+                        ->value(setting('google_reviews_show_on_product_page', true))
+                )
             )
             ->add(
                 'google_reviews_auto_refresh',

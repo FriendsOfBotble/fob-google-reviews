@@ -5,7 +5,7 @@
     "provider": "FriendsOfBotble\\GoogleReviews\\Providers\\GoogleReviewsServiceProvider",
     "author": "Friends Of Botble",
     "url": "https://friendsofbotble.com",
-    "version": "1.0.1",
-    "description": "Display Google reviews on products and pages",
+    "version": "1.0.2",
+    "description": "Display Google reviews on rooms, products, and pages",
     "minimum_core_version": "7.5.0"
 }

@@ -7,6 +7,10 @@ use Illuminate\Support\Facades\Schema;
 return new class () extends Migration {
     public function up(): void
     {
+        if (Schema::hasTable('google_reviews_data')) {
+            return;
+        }
+
         Schema::create('google_reviews_data', function (Blueprint $table): void {
             $table->id();
             $table->string('author_name');

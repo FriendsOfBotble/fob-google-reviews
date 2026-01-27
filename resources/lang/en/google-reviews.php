@@ -39,7 +39,7 @@ return [
     ],
     'settings' => [
         'title' => 'Google Reviews Settings',
-        'description' => 'Configure Google Reviews integration for your store',
+        'description' => 'Configure Google Reviews integration for your website',
         'shortcode_instruction' => '<strong>How to Display Google Reviews on Any Page:</strong><br><br>To add Google Reviews to your homepage, about page, or any other page:<br><br>1. Go to <strong>Pages</strong> in the admin menu<br>2. Edit the page where you want to display reviews (e.g., Homepage)<br>3. In the page content editor, insert this shortcode:<br>&nbsp;&nbsp;&nbsp;&nbsp;<code>[google-reviews][/google-reviews]</code><br>4. Save the page<br>5. The reviews will automatically display using the settings configured below<br><br><strong>Pro Tip:</strong> You can also use the shortcode in posts, custom pages, or widgets that support shortcodes.',
         'source_mode' => 'Review Source',
         'source_mode_help' => 'Choose between manual reviews (database) or Google API',
@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Maximum number of reviews to display',
         'min_rating' => 'Minimum Rating',
         'min_rating_help' => 'Only show reviews with this rating or higher',
+        'show_on_room_page' => 'Show on Room Pages',
+        'show_on_room_page_help' => 'Display reviews in the comment section of room detail pages',
         'show_on_product_page' => 'Show on Product Pages',
         'show_on_product_page_help' => 'Display reviews in the comment section of product detail pages',
         'show_on_homepage' => 'Show on Homepage (Deprecated)',

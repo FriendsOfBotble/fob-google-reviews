@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'מספר מקסימלי של ביקורות להצגה',
         'min_rating' => 'דירוג מינימלי',
         'min_rating_help' => 'הצג רק ביקורות עם דירוג זה או גבוה יותר',
+        'show_on_room_page' => 'הצג בדפי חדרים',
+        'show_on_room_page_help' => 'הצג ביקורות באזור התגובות של דפי פרטי החדרים',
         'show_on_product_page' => 'הצג בדפי מוצר',
         'show_on_product_page_help' => 'הצג ביקורות בקטע התגובות של דפי פרטי המוצר',
         'show_on_homepage' => 'הצג בדף הבית (מיושן)',

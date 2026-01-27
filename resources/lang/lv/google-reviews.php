@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Maksimālais parādāmo recenziju skaits',
         'min_rating' => 'Minimālais vērtējums',
         'min_rating_help' => 'Parādiet tikai recenzijas ar šo vērtējumu vai augstāku',
+        'show_on_room_page' => 'Rādīt istabu lapās',
+        'show_on_room_page_help' => 'Rādīt atsauksmes istabu informācijas lapu komentāru sadaļā',
         'show_on_product_page' => 'Parādīt produktu lapās',
         'show_on_product_page_help' => 'Rādīt atsauksmes produkta detaļu lapu komentāru sadaļā',
         'show_on_homepage' => 'Parādīt sākumlapā (novecojis)',

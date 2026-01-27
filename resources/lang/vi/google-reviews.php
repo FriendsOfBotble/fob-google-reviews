@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Số lượng đánh giá tối đa để hiển thị',
         'min_rating' => 'Đánh giá Tối thiểu',
         'min_rating_help' => 'Chỉ hiển thị các đánh giá có đánh giá này hoặc cao hơn',
+        'show_on_room_page' => 'Hiển thị trên Trang Phòng',
+        'show_on_room_page_help' => 'Hiển thị đánh giá trong phần bình luận của trang chi tiết phòng',
         'show_on_product_page' => 'Hiển thị trên Trang Sản phẩm',
         'show_on_product_page_help' => 'Hiển thị đánh giá trong phần bình luận của trang chi tiết sản phẩm',
         'show_on_homepage' => 'Hiển thị trên Trang chủ (Không dùng nữa)',

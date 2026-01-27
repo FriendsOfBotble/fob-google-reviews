@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Bilangan maksimum ulasan untuk dipaparkan',
         'min_rating' => 'Penarafan Minimum',
         'min_rating_help' => 'Hanya paparkan ulasan dengan penarafan ini atau lebih tinggi',
+        'show_on_room_page' => 'Tunjukkan pada Halaman Bilik',
+        'show_on_room_page_help' => 'Paparkan ulasan di bahagian komen halaman butiran bilik',
         'show_on_product_page' => 'Paparkan di Halaman Produk',
         'show_on_product_page_help' => 'Paparkan ulasan dalam bahagian komen halaman butiran produk',
         'show_on_homepage' => 'Paparkan di Halaman Utama (Lama)',

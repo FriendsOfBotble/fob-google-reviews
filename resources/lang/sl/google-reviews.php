@@ -62,6 +62,8 @@ return [
         'max_reviews_help' => 'Največje število recenzij za prikaz',
         'min_rating' => 'Najnižja ocena',
         'min_rating_help' => 'Prikaži samo recenzije s to oceno ali boljšo',
+        'show_on_room_page' => 'Prikaži na straneh sob',
+        'show_on_room_page_help' => 'Prikaži ocene v razdelku komentarjev na straneh s podrobnostmi o sobah',
         'show_on_product_page' => 'Prikaži na straneh proizvodov',
         'show_on_product_page_help' => 'Prikaži mnenja v razdelku komentarjev strani s podrobnostmi o izdelku',
         'show_on_homepage' => 'Prikaži na domači strani (Zastarelo)',

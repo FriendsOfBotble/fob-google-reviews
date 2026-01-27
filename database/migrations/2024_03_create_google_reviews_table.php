@@ -7,6 +7,10 @@ use Illuminate\Support\Facades\Schema;
 return new class () extends Migration {
     public function up(): void
     {
+        if (Schema::hasTable('google_reviews')) {
+            return;
+        }
+
         Schema::create('google_reviews', function (Blueprint $table): void {
             $table->id();
             $table->unsignedBigInteger('product_id')->nullable();
@@ -14,10 +18,12 @@ return new class () extends Migration {
             $table->string('custom_place_id')->nullable();
             $table->timestamps();
 
-            $table->foreign('product_id')
-                ->references('id')
-                ->on('ec_products')
-                ->onDelete('cascade');
+            if (Schema::hasTable('ec_products')) {
+                $table->foreign('product_id')
+                    ->references('id')
+                    ->on('ec_products')
+                    ->onDelete('cascade');
+            }
         });
     }
 
